@@ -1,0 +1,14 @@
+conllu
+requests
+pandas
+numpy
+matplotlib
+seaborn
+networkx
+scikit-learn
+mlxtend
+scipy
+flask
+flask-cors
+tqdm
+wordcloud

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typology Explorer | Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: rgba(20, 20, 25, 0.7);
+            --accent-glow: #b14bf4;
+            --accent-secondary: #00f0ff;
+            --text-main: #ffffff;
+            --text-dim: #8892b0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(177, 75, 244, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08), transparent 25%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            width: 100%;
+            padding: 4rem 2rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), var(--accent-secondary), transparent);
+            opacity: 0.5;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff, var(--text-dim));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .hero-accent {
+            background: linear-gradient(to right, var(--accent-glow), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Nav Pills */
+        .nav-container {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(177, 75, 244, 0.2);
+        }
+
+        .nav-btn.active {
+            background: rgba(177, 75, 244, 0.1);
+            border-color: var(--accent-glow);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(177, 75, 244, 0.4), inset 0 0 10px rgba(177, 75, 244, 0.2);
+        }
+
+        /* Results Container */
+        .results-wrapper {
+            max-width: 1400px;
+            width: 90%;
+            margin-bottom: 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-secondary);
+            box-shadow: 0 0 10px var(--accent-secondary);
+        }
+
+        /* Glass Cards */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--surface-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent-glow), transparent);
+            opacity: 0.5;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .card-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent-secondary);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        /* Image Display */
+        .img-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+
+        /* Explainer Text */
+        .card-explainer {
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+            border-left: 2px solid rgba(255,255,255,0.1);
+            padding-left: 1rem;
+        }
+
+        .loader {
+            color: var(--accent-glow);
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Typology <span class="hero-accent">Results</span></h1>
+        <p class="subtitle">Morphosyntactic Pattern Mining: The structural blueprints of language mathematically quantified.</p>
+    </div>
+
+    <div class="nav-container">
+        <button class="nav-btn active" data-view="typology">Cross-Lingual Typology</button>
+        <button class="nav-btn" data-view="english">English Analysis</button>
+        <button class="nav-btn" data-view="german">German Analysis</button>
+        <button class="nav-btn" data-view="french">French Analysis</button>
+    </div>
+
+    <div class="results-wrapper" id="content-area">
+        <!-- Content injected by JS -->
+    </div>
+
+    <script>
+        const contentArea = document.getElementById('content-area');
+        const navBtns = document.querySelectorAll('.nav-btn');
+
+        const views = {
+            'typology': `
+                <h2 class="section-title">Global Linguistic Intersection</h2>
+                <div class="grid-layout" style="grid-template-columns: 1fr;">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Jaccard Similarity Matrix</h3>
+                            <span class="card-badge">Key Finding</span>
+                        </div>
+                        <div class="img-container">
+                            <img src="/static/analysis/cross_lingual_sim_heatmap.png" alt="Cross Lingual Matrix">
+                        </div>
+                        <p class="card-explainer">
+                            <strong>The Core Discovery:</strong> This heatmap proves typological overlap across languages by comparing their Top 100 most frequent syntactic dependency structures. French and German exhibited the highest structural similarity (0.681 overlap).
+                        </p>
+                    </div>
+                </div>
+            `,
+            'language': (langCode, langName) => `
+                <h2 class="section-title">${langName} Structural Breakdown</h2>
+                <div class="grid-layout">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Syntactic Dependency Network</h3>
+                            <span class="card-badge">Deep Grammar</span>
+                        </div>
+                        <div class="img-container">
+                            <img src="/static/analysis/sample_tree.png" alt="Sample Tree" onerror="this.src='/static/analysis/dep_heatmap_${langCode}.png'">
+                        </div>
+                        <p class="card-explainer">
+                            A visualization of the raw Universal Dependency recursive topologies. This represents the hidden mathematical architecture of a sentence before feature-extraction.
+                        </p>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Grammatical Frequency Distribution</h3>
+                            <span class="card-badge">Surface Syntax</span>
+                        </div>
+                        <div class="img-container">
+                            <img src="/static/analysis/pos_dist_${langCode}.png" alt="POS Dist" onerror="this.src='/static/analysis/dep_heatmap_${langCode}.png'">
+                        </div>
+                        <p class="card-explainer">
+                            The macro-level Part-Of-Speech frequency distribution. Demonstrates the foundational building blocks of the ${langName} corpus.
+                        </p>
+                    </div>
+
+                    <div class="glass-card" style="grid-column: 1 / -1;">
+                        <div class="card-header">
+                            <h3 class="card-title">Head-Dependent Correlational Heatmap</h3>
+                            <span class="card-badge">Association Matrix</span>
+                        </div>
+                        <div class="img-container">
+                            <img src="/static/analysis/dep_heatmap_${langCode}.png" alt="Heatmap">
+                        </div>
+                        <p class="card-explainer">
+                            Mapping the binding strength between specific syntactic roles (like Subjects and Objects) against UPOS parent-child clusters.
+                        </p>
+                    </div>
+                </div>
+            `
+        };
+
+        function renderView(viewName) {
+            contentArea.innerHTML = '<div class="loader">INITIALIZING_DATA_STREAM...</div>';
+            
+            setTimeout(() => {
+                if (viewName === 'typology') {
+                    contentArea.innerHTML = views['typology'];
+                } else if (viewName === 'english') {
+                    contentArea.innerHTML = views['language']('en', 'English');
+                } else if (viewName === 'german') {
+                    contentArea.innerHTML = views['language']('de', 'German');
+                } else if (viewName === 'french') {
+                    contentArea.innerHTML = views['language']('fr', 'French');
+                }
+            }, 300); // Tiny fake delay for cool effect
+        }
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                navBtns.forEach(b => b.classList.remove('active'));
+                const target = e.target;
+                target.classList.add('active');
+                renderView(target.dataset.view);
+            });
+        });
+
+        // Init
+        renderView('typology');
+    </script>
+
+</body>
+</html>
